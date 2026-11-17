@@ -3,14 +3,14 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Omni Player 소프트웨어 이용 조건",
-  description: "Omni Player 0.3.10 개발 프리뷰의 무료 사용 범위, 재배포, 로컬 데이터 처리와 현재 제한 안내.",
+  description: "Omni Player 0.3.11 개발 프리뷰의 무료 사용 범위, 재배포, 로컬 데이터 처리와 현재 제한 안내.",
   alternates: { canonical: "https://omniark.co/tools/omniplayer/terms" },
 };
 
 export default function OmniPlayerTermsPage() {
   return <article className="article-page" lang="ko">
     <p><Link href="/tools/omniplayer">← Omni Player 소개 및 다운로드</Link></p><h1>Omni Player 소프트웨어 이용 조건</h1>
-    <p>적용일: 2026년 11월 17일 · 적용 대상: OMNIARK가 배포하는 Omni Player 0.3.10 개발 프리뷰</p>
+    <p>적용일: 2026년 11월 17일 · 적용 대상: OMNIARK가 배포하는 Omni Player 0.3.11 개발 프리뷰</p>
     <h2>사용 범위와 비용</h2><p>개인과 조직은 이 버전을 개인용·업무용으로 무료로 내려받아 실행할 수 있습니다. 이 버전에 계정 가입, 구독 결제, 자동 갱신은 없습니다. 향후 다른 버전의 조건이 달라지더라도 이 버전의 사용 허락을 소급하여 유료로 바꾸지 않습니다.</p>
     <h2>권리와 재배포</h2><p>Omni Player 자체의 권리는 OMNIARK에 있습니다. 이 허락은 소유권 양도가 아닙니다. Omni Player 자체를 재판매하거나 수정본·다른 설치 묶음으로 재배포하려면 먼저 OMNIARK의 허락을 받아 주세요. 공식 제품 페이지 링크는 자유롭게 공유할 수 있습니다.</p><p>함께 제공하는 제3자 구성요소에는 각 라이선스가 우선 적용됩니다. 위 문장은 해당 라이선스가 허용하는 권리를 제한하지 않습니다. ZIP의 THIRD_PARTY_NOTICES.md와 licenses 폴더를 확인하세요.</p>
     <h2>개발 프리뷰의 범위</h2><p>이 버전은 Windows 10/11 x64를 대상으로 한 개발 프리뷰입니다. 모든 미디어·코덱·자막·장치에서의 동작, 오류 없는 재생 또는 데이터 복구를 보장하지 않습니다. 중요한 파일은 별도 백업을 유지하세요. 법률상 배제할 수 없는 이용자의 권리나 책임은 이 안내로 배제되지 않습니다.</p>

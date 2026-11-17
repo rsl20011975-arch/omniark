@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "OmniZip 소프트웨어 이용 조건",
-  description: "OmniZip 0.2.4 개발 프리뷰의 무료 사용 범위, 재배포 조건, 데이터 처리와 제한 안내.",
+  description: "OmniZip 0.2.5 개발 프리뷰의 무료 사용 범위, 재배포 조건, 데이터 처리와 제한 안내.",
   alternates: { canonical: "https://omniark.co/tools/omnizip/terms" },
 };
 
@@ -11,7 +11,7 @@ export default function OmniZipTermsPage() {
   return <article className="article-page" lang="ko">
     <p><Link href="/tools/omnizip">← OmniZip 소개 및 다운로드</Link></p>
     <h1>OmniZip 소프트웨어 이용 조건</h1>
-    <p>적용일: 2026년 11월 17일 · 적용 대상: OMNIARK가 배포하는 OmniZip 0.2.4 개발 프리뷰</p>
+    <p>적용일: 2026년 11월 17일 · 적용 대상: OMNIARK가 배포하는 OmniZip 0.2.5 개발 프리뷰</p>
     <h2>사용 범위와 비용</h2>
     <p>개인 및 조직은 개인용·업무용으로 이 버전을 무료로 내려받아 실행할 수 있습니다. 이 버전에 계정 가입, 구독 결제, 자동 갱신은 없습니다. 향후 다른 버전의 조건이 달라지더라도 이 버전에 대한 사용 허락을 소급하여 유료로 바꾸지 않습니다.</p>
     <h2>권리와 재배포</h2>
