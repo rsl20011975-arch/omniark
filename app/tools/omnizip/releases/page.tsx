@@ -5,7 +5,7 @@ import styles from "../page.module.css";
 
 export const metadata: Metadata = {
   title: "OmniZip 업데이트 및 다운로드 검증",
-  description: "OmniZip 0.2.3 프리뷰의 변경 사항, 검사 범위, 지원 환경과 다운로드 파일 SHA256.",
+  description: "OmniZip 0.2.4 프리뷰의 변경 사항, 검사 범위, 지원 환경과 다운로드 파일 SHA256.",
   alternates: { canonical: "https://omniark.co/tools/omnizip/releases" },
 };
 
@@ -27,13 +27,14 @@ export default function ReleasesPage() {
       <p className={styles.eyebrow}>{release.date} · PREVIEW</p>
       <h2>OmniZip {release.version}</h2>
       <ul>
+        <li>설치하면 Windows ‘설치된 앱’ 목록에도 등록되어 설정에서 제거할 수 있습니다. 제거하면 항목도 함께 사라집니다.</li>
         <li>공식 OmniZip 제품 아이콘과 더 선명한 원본·미리보기 작업 화면을 적용했습니다.</li>
         <li>설치할 때 ZIP·7Z·RAR·001 형식의 Windows ‘연결 프로그램’ 후보로 자동 등록합니다.</li>
         <li>기존 기본 압축 앱은 바꾸지 않으며, 제거할 때 OmniZip이 소유한 등록만 정리합니다.</li>
         <li>7Z 다중 파일 추출, 작은 창 스크롤, 취소 반응과 사용자 파일 보존 기능을 유지합니다.</li>
       </ul>
       <h3>검증한 범위</h3>
-      <p>기능 70개와 실제 임시 설치·제거 34개 검사를 통과했습니다. 설치본을 직접 실행하고 브랜드 자산 포함, 네 형식의 연결 프로그램 등록, 제거 후 정리, 사용자 추가·수정 파일 보존을 확인했습니다.</p>
+      <p>기능 70개와 실제 임시 설치·제거 34개 검사를 통과했습니다. 설치본을 직접 실행하고 브랜드 자산 포함, 네 형식의 연결 프로그램 등록, 제거 후 정리, 사용자 추가·수정 파일 보존을 확인했습니다. 위 수치는 0.2.3 기준이며, 0.2.4는 설치기 보강 뒤 연동 시험 52개와 실제 설치·제거(설치된 앱 항목의 생성·삭제 포함)를 2026-11-17에 다시 확인했습니다.</p>
       <p>4 GiB + 64 KiB의 0으로 채운 파일을 ZIP64로 생성·해제하고 SHA256이 일치함을 확인했습니다. 이 검사는 특정 PC에서 수행했으며 모든 Windows 환경과 압축파일에 대한 보증은 아닙니다.</p>
       <h3>다운로드 파일</h3>
       <p>Windows x64 · .NET Framework 4.5 이상 · ZIP {release.size}. 현재 코드 서명이 없어 Windows 경고가 나타날 수 있습니다.</p>
