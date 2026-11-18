@@ -1343,5 +1343,145 @@ export const LOADERS: Record<string, Record<string, Loader>> = {
     "slow": () => import("./d99_slow.js"),
     "dissolve": () => import("./d99_dissolve.js"),
     "mono": () => import("./d99_mono.js")
+  },
+  d266: {
+    base: () => import("./d266.js"),
+    "calm": () => import("./d266_calm.js"),
+    "gold": () => import("./d266_gold.js")
+  },
+  d267: {
+    base: () => import("./d267.js"),
+    "slow": () => import("./d267_slow.js"),
+    "amber": () => import("./d267_amber.js")
+  },
+  d268: {
+    base: () => import("./d268.js"),
+    "dual": () => import("./d268_dual.js"),
+    "violet": () => import("./d268_violet.js")
+  },
+  d269: {
+    base: () => import("./d269.js"),
+    "steady": () => import("./d269_steady.js"),
+    "ice": () => import("./d269_ice.js")
+  },
+  d270: {
+    base: () => import("./d270.js"),
+    "steady": () => import("./d270_steady.js"),
+    "orange": () => import("./d270_orange.js")
+  },
+  d271: {
+    base: () => import("./d271.js"),
+    "clean": () => import("./d271_clean.js"),
+    "vertical": () => import("./d271_vertical.js")
+  },
+  d272: {
+    base: () => import("./d272.js"),
+    "network": () => import("./d272_network.js"),
+    "solar": () => import("./d272_solar.js")
+  },
+  d273: {
+    base: () => import("./d273.js"),
+    "voice": () => import("./d273_voice.js"),
+    "warm": () => import("./d273_warm.js")
+  },
+  d274: {
+    base: () => import("./d274.js"),
+    "healthy": () => import("./d274_healthy.js"),
+    "lockdown": () => import("./d274_lockdown.js")
+  },
+  d275: {
+    base: () => import("./d275.js"),
+    "subtle": () => import("./d275_subtle.js"),
+    "nogrid": () => import("./d275_nogrid.js")
+  },
+  d276: {
+    base: () => import("./d276.js"),
+    "flat": () => import("./d276_flat.js"),
+    "mars": () => import("./d276_mars.js")
+  },
+  d277: {
+    base: () => import("./d277.js"),
+    "calm": () => import("./d277_calm.js"),
+    "emerald": () => import("./d277_emerald.js")
+  },
+  d278: {
+    base: () => import("./d278.js"),
+    "reject": () => import("./d278_reject.js"),
+    "minimal": () => import("./d278_minimal.js")
+  },
+  d279: {
+    base: () => import("./d279.js"),
+    "logistics": () => import("./d279_logistics.js"),
+    "single": () => import("./d279_single.js")
+  },
+  d280: {
+    base: () => import("./d280.js"),
+    "slow": () => import("./d280_slow.js"),
+    "violet": () => import("./d280_violet.js")
+  },
+  d281: {
+    base: () => import("./d281.js"),
+    "fast": () => import("./d281_fast.js"),
+    "gold": () => import("./d281_gold.js")
+  },
+  d282: {
+    base: () => import("./d282.js"),
+    "thermal": () => import("./d282_thermal.js"),
+    "calm": () => import("./d282_calm.js")
+  },
+  d283: {
+    base: () => import("./d283.js"),
+    "mono": () => import("./d283_mono.js"),
+    "gold": () => import("./d283_gold.js")
+  },
+  d284: {
+    base: () => import("./d284.js"),
+    "overheat": () => import("./d284_overheat.js"),
+    "calm": () => import("./d284_calm.js")
+  },
+  d285: {
+    base: () => import("./d285.js"),
+    "minimal": () => import("./d285_minimal.js"),
+    "amber": () => import("./d285_amber.js")
+  },
+  d286: {
+    base: () => import("./d286.js"),
+    "silver": () => import("./d286_silver.js"),
+    "slow": () => import("./d286_slow.js")
+  },
+  d287: {
+    base: () => import("./d287.js"),
+    "wide": () => import("./d287_wide.js"),
+    "light": () => import("./d287_light.js")
+  },
+  d288: {
+    base: () => import("./d288.js"),
+    "duo": () => import("./d288_duo.js"),
+    "calm": () => import("./d288_calm.js")
+  },
+  d289: {
+    base: () => import("./d289.js"),
+    "obsidian": () => import("./d289_obsidian.js"),
+    "lavender": () => import("./d289_lavender.js")
+  },
+  d290: {
+    base: () => import("./d290.js"),
+    "gold": () => import("./d290_gold.js"),
+    "dual": () => import("./d290_dual.js")
+  },
+  d291: {
+    base: () => import("./d291.js"),
+    "mobile": () => import("./d291_mobile.js"),
+    "slow": () => import("./d291_slow.js")
+  },
+  d292: {
+    base: () => import("./d292.js"),
+    "book": () => import("./d292_book.js"),
+    "gold": () => import("./d292_gold.js")
+  },
+  d293: {
+    base: () => import("./d293.js"),
+    "stack": () => import("./d293_stack.js"),
+    "dark": () => import("./d293_dark.js")
   },
 };
