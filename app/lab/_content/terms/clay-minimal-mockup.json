@@ -97,6 +97,11 @@
     ],
     "steps": [
       {
+        "t": "정면에서 본 평평한 기기",
+        "d": "몸체, 베젤, 고해상도 한글 앱 화면만 정면(yaw=0, pitch=0)으로 놓여 있다. 두께도 회전도 바닥 반사도 없다.",
+        "code": "const cam = makeCamera({ cx: 352, cy: 164, yaw: 0, pitch: 0, persp: 700 });\ndrawExtrudedDevice(g, mesh, cam, { depth: 0, tex });"
+      },
+      {
         "t": "디테일을 덜어낸 무광 클레이 바디를 세운다",
         "d": "카메라 구멍과 버튼을 모두 빼고 둥근 30px 세라믹 사각형과 밝은 테두리 림으로만 형태를 잡는다.",
         "code": "rr(c, cx - 72, cy - 122 + floatY, 144, 236, 30);\nc.fillStyle = '#f8fafc'; c.fill();"
@@ -132,7 +137,7 @@
         "say": "“무광 흑요석 느낌의 옵시디언 다크 클레이 톤으로”"
       }
     ],
-    "levels": 3
+    "levels": 4
   },
   "poster": "/lab/posters/clay-minimal-mockup.jpg"
 }

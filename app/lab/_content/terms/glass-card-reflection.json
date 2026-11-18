@@ -99,6 +99,11 @@
     ],
     "steps": [
       {
+        "t": "정면에서 본 평평한 기기",
+        "d": "몸체, 베젤, 고해상도 한글 앱 화면만 정면(yaw=0, pitch=0)으로 놓여 있다. 두께도 회전도 바닥 반사도 없다.",
+        "code": "const cam = makeCamera({ cx: 352, cy: 164, yaw: 0, pitch: 0, persp: 700 });\ndrawExtrudedDevice(g, mesh, cam, { depth: 0, tex });"
+      },
+      {
         "t": "후면 기기에 고채도 컬러 오브를 켠다",
         "d": "유리 질감이 살도록 뒤쪽 스마트폰 화면 안에 코랄과 블루 방사형 그라디언트 광원을 먼저 배치한다.",
         "code": "const g1 = c.createRadialGradient(cx-24, cy-34, 4, cx-24, cy-34, 48);\ng1.addColorStop(0, '#ff6b6b'); g1.addColorStop(1, 'transparent');"
@@ -134,7 +139,7 @@
         "say": "“유리 카드 둘레에 1.5px 밝은 스페큘러 보더를 둘러줘”"
       }
     ],
-    "levels": 3
+    "levels": 4
   },
   "poster": "/lab/posters/glass-card-reflection.jpg"
 }

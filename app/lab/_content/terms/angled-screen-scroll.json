@@ -98,6 +98,11 @@
     ],
     "steps": [
       {
+        "t": "정면에서 본 평평한 기기",
+        "d": "몸체, 베젤, 고해상도 한글 앱 화면만 정면(yaw=0, pitch=0)으로 놓여 있다. 두께도 회전도 바닥 반사도 없다.",
+        "code": "const cam = makeCamera({ cx: 352, cy: 164, yaw: 0, pitch: 0, persp: 700 });\ndrawExtrudedDevice(g, mesh, cam, { depth: 0, tex });"
+      },
+      {
         "t": "사선 변환과 화면 클리핑 영역을 잡는다",
         "d": "transform 으로 기기를 기울인 뒤 내부 화면 둥근 사각형 경로를 만들고 c.clip() 으로 가둔다.",
         "code": "rr(c, -w/2 + 9, -h/2 + 9, w - 18, h - 18, 10);\nc.clip(); // 이후 모든 그림은 화면 안쪽에만 그려짐"
@@ -133,7 +138,7 @@
         "say": "“기기를 사선으로 살짝 기울인 채 내부 화면이 스크롤되게”"
       }
     ],
-    "levels": 3
+    "levels": 4
   },
   "poster": "/lab/posters/angled-screen-scroll.jpg"
 }

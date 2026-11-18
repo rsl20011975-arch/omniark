@@ -99,6 +99,11 @@
     ],
     "steps": [
       {
+        "t": "정면에서 본 평평한 기기",
+        "d": "몸체, 베젤, 고해상도 한글 앱 화면만 정면(yaw=0, pitch=0)으로 놓여 있다. 두께도 회전도 바닥 반사도 없다.",
+        "code": "const cam = makeCamera({ cx: 352, cy: 164, yaw: 0, pitch: 0, persp: 700 });\ndrawExtrudedDevice(g, mesh, cam, { depth: 0, tex });"
+      },
+      {
         "t": "암전 실루엣과 림 라이트 테두리를 그린다",
         "d": "배경(#04060c)과 거의 같은 어두운 몸체(#060911)를 칠하고 외곽선만 밝은 림 라이트로 두른다.",
         "code": "rr(c, cx - 72, cy - 122, 144, 244, 26);\nc.fillStyle = '#060911'; c.fill(); c.strokeStyle = rimHex; c.stroke();"
@@ -134,7 +139,7 @@
         "say": "“1.0~2.8초 동안 화면이 easeOutCubic 으로 깨어나게”"
       }
     ],
-    "levels": 3
+    "levels": 4
   },
   "poster": "/lab/posters/rim-light-reveal.jpg"
 }

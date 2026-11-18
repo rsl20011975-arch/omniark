@@ -99,6 +99,11 @@
     ],
     "steps": [
       {
+        "t": "정면에서 본 평평한 기기",
+        "d": "몸체, 베젤, 고해상도 한글 앱 화면만 정면(yaw=0, pitch=0)으로 놓여 있다. 두께도 회전도 바닥 반사도 없다.",
+        "code": "const cam = makeCamera({ cx: 352, cy: 164, yaw: 0, pitch: 0, persp: 700 });\ndrawExtrudedDevice(g, mesh, cam, { depth: 0, tex });"
+      },
+      {
         "t": "사다리꼴 상판 힌지 회전을 만든다",
         "d": "열림 진행도(ease)에 따라 상판 높이는 키우고 윗변의 좌우 퍼짐(topSpread)은 줄여 3D 회전을 표현한다.",
         "code": "const lidH = 148 * ease, topSpread = (1 - ease) * 34;\nc.lineTo(cx + 134 + topSpread, cy - lidH);"
@@ -134,7 +139,7 @@
         "say": "“화면이 켜질 때 하판 키보드 덱 위로 푸른 반사광이 맺히게”"
       }
     ],
-    "levels": 3
+    "levels": 4
   },
   "poster": "/lab/posters/laptop-lid-open.jpg"
 }

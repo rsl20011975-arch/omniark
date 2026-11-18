@@ -98,6 +98,11 @@
     ],
     "steps": [
       {
+        "t": "정면에서 본 평평한 기기",
+        "d": "몸체, 베젤, 고해상도 한글 앱 화면만 정면(yaw=0, pitch=0)으로 놓여 있다. 두께도 회전도 바닥 반사도 없다.",
+        "code": "const cam = makeCamera({ cx: 352, cy: 164, yaw: 0, pitch: 0, persp: 700 });\ndrawExtrudedDevice(g, mesh, cam, { depth: 0, tex });"
+      },
+      {
         "t": "중앙 노트북 대시보드를 기준점으로 세운다",
         "d": "화면 한가운데 가장 큰 노트북 목업을 두고 진행 막대(syncP)를 먼저 연결한다.",
         "code": "c.fillRect(lx + 22, ly + 24, 192 * syncP, 16);"
@@ -133,7 +138,7 @@
         "say": "“노트북 0.35, 태블릿 0.8, 폰 1.15 비율로 시차 이동량을 다르게 줘”"
       }
     ],
-    "levels": 3
+    "levels": 4
   },
   "poster": "/lab/posters/multi-device-ecosystem.jpg"
 }

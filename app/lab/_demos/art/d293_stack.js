@@ -1,4 +1,4 @@
 /* eslint-disable */
 // @ts-nocheck
 import { createDemo } from "./d293.js";
-export default createDemo({"cardCount":2});
+export default createDemo({"cardCount":3});

@@ -99,6 +99,11 @@
     ],
     "steps": [
       {
+        "t": "정면에서 본 평평한 기기",
+        "d": "몸체, 베젤, 고해상도 한글 앱 화면만 정면(yaw=0, pitch=0)으로 놓여 있다. 두께도 회전도 바닥 반사도 없다.",
+        "code": "const cam = makeCamera({ cx: 352, cy: 164, yaw: 0, pitch: 0, persp: 700 });\ndrawExtrudedDevice(g, mesh, cam, { depth: 0, tex });"
+      },
+      {
         "t": "대칭 사다리꼴 좌우 날개를 만든다",
         "d": "중앙(cx±3)에서 바깥쪽(wingW)으로 갈수록 위로 skew 만큼 솟는 대칭 사다리꼴 두 개를 그린다.",
         "code": "const wingW = 62 + open * 64, skew = (1 - open) * 32;\nc.lineTo(cx - 3 - wingW, cy - 104 - skew);"
@@ -134,7 +139,7 @@
         "say": "“완전히 평면으로 펴지 말고 68% 지점에서 북 모드 각도로 멈추게”"
       }
     ],
-    "levels": 3
+    "levels": 4
   },
   "poster": "/lab/posters/foldable-hinge-unfold.jpg"
 }
