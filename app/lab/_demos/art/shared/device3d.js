@@ -46,16 +46,21 @@ export function grainTile(seed = 11) {
 }
 
 export function rrPoly(w, h, r, n = 7) {
+  return rrPolyAsym(w, h, r, r, 0, n);
+}
+
+export function rrPolyAsym(w, h, rL, rR, ox = 0, n = 7) {
   const pts = [],
     hw = w / 2,
     hh = h / 2,
-    cr = Math.min(r, hw - 0.5, hh - 0.5);
+    crL = Math.min(rL, hw - 0.5, hh - 0.5),
+    crR = Math.min(rR, hw - 0.5, hh - 0.5);
   [
-    [hw - cr, -hh + cr, -90],
-    [hw - cr, hh - cr, 0],
-    [-hw + cr, hh - cr, 90],
-    [-hw + cr, -hh + cr, 180],
-  ].forEach(([cx, cy, a0]) => {
+    [ox + hw - crR, -hh + crR, crR, -90],
+    [ox + hw - crR, hh - crR, crR, 0],
+    [ox - hw + crL, hh - crL, crL, 90],
+    [ox - hw + crL, -hh + crL, crL, 180],
+  ].forEach(([cx, cy, cr, a0]) => {
     for (let i = 0; i <= n; i++) {
       const a = ((a0 + (90 * i) / n) * Math.PI) / 180;
       pts.push([cx + cr * Math.cos(a), cy + cr * Math.sin(a)]);
@@ -64,7 +69,41 @@ export function rrPoly(w, h, r, n = 7) {
   return pts;
 }
 
-export function makeBodyMesh(w, h, r, bz = 7, n = 7) {
+export function makeBodyMesh(w, h, r, bz = 7, n = 7, innerFlush = null) {
+  if (innerFlush === "right") {
+    const sw = w - bz - 0.8,
+      sh = h - 2 * bz,
+      sxOff = (bz - 0.8) / 2;
+    return {
+      w,
+      h,
+      r,
+      bz,
+      sw,
+      sh,
+      sxOff,
+      out: rrPolyAsym(w, h, r, 2.5, 0, n),
+      mid: rrPolyAsym(w - 2.4, h - 3.2, Math.max(1.5, r - 1.4), 1.5, 0.4, n),
+      scr: rrPolyAsym(sw, sh, Math.max(1.5, r - bz), 1.2, sxOff, n),
+    };
+  }
+  if (innerFlush === "left") {
+    const sw = w - bz - 0.8,
+      sh = h - 2 * bz,
+      sxOff = -(bz - 0.8) / 2;
+    return {
+      w,
+      h,
+      r,
+      bz,
+      sw,
+      sh,
+      sxOff,
+      out: rrPolyAsym(w, h, 2.5, r, 0, n),
+      mid: rrPolyAsym(w - 2.4, h - 3.2, 1.5, Math.max(1.5, r - 1.4), -0.4, n),
+      scr: rrPolyAsym(sw, sh, 1.2, Math.max(1.5, r - bz), sxOff, n),
+    };
+  }
   return {
     w,
     h,
@@ -72,6 +111,7 @@ export function makeBodyMesh(w, h, r, bz = 7, n = 7) {
     bz,
     sw: w - 2 * bz,
     sh: h - 2 * bz,
+    sxOff: 0,
     out: rrPoly(w, h, r, n),
     mid: rrPoly(w - 3.2, h - 3.2, Math.max(1.5, r - 1.6), n),
     scr: rrPoly(w - 2 * bz, h - 2 * bz, Math.max(1.5, r - bz), n),
@@ -263,6 +303,23 @@ export function drawExtrudedDevice(g, mesh, cam, opts = {}) {
     path(B);
     g.fillStyle = lg(g, x0, y0, x1, y1, rimStops);
     g.fill();
+    // 상판 외부 금속 커버 스페큘러 하이라이트 및 중앙 미니멀 엠블럼
+    g.save();
+    path(B);
+    g.clip();
+    g.globalCompositeOperation = "screen";
+    g.fillStyle = lg(g, x0, y0, x1, y1, [
+      [0, "rgba(255,255,255,.22)"],
+      [0.45, "rgba(255,255,255,.04)"],
+      [1, "rgba(255,255,255,0)"],
+    ]);
+    g.fillRect(x0, y0, x1 - x0, y1 - y0);
+    const em = proj(0, 0, zb + 0.1);
+    g.fillStyle = "rgba(255,255,255,.28)";
+    g.beginPath();
+    g.arc(em[0], em[1], 7, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
     path(B);
     g.strokeStyle = rimStroke;
     g.lineWidth = rimWidth;
@@ -289,6 +346,7 @@ export function drawExtrudedDevice(g, mesh, cam, opts = {}) {
   // 3) 3D 원근 분할 삼각형 메쉬(tri)로 화면 텍스처 매핑
   const sw = mesh.sw,
     sh = mesh.sh,
+    sxOff = mesh.sxOff || 0,
     S = poly(mesh.scr, zf - 0.1);
   g.save();
   path(S);
@@ -305,7 +363,7 @@ export function drawExtrudedDevice(g, mesh, cam, opts = {}) {
     for (let j = 0; j <= gy; j++) {
       grid.push([]);
       for (let i = 0; i <= gx; i++) {
-        grid[j].push(proj(-sw / 2 + (sw * i) / gx, -sh / 2 + (sh * j) / gy, zf - 0.1));
+        grid[j].push(proj(sxOff - sw / 2 + (sw * i) / gx, -sh / 2 + (sh * j) / gy, zf - 0.1));
       }
     }
     for (let j = 0; j < gy; j++) {

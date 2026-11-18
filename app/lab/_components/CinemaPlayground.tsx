@@ -161,47 +161,45 @@ export default function CinemaPlayground() {
       const pitch = ptr.active ? 4 + ptr.y * 16 : 9;
 
       if (mode === 0) {
-        const openQ = ptr.active ? Math.max(0.1, 1 - ptr.y) : 0.65 + 0.35 * Math.sin(t * 1.1);
-        const foldDeg = 72 * (1 - openQ) - 5 * openQ;
-        const hingeY = 26;
-        const dRad = (66 * Math.PI) / 180,
-          cD = Math.cos(dRad),
-          sD = Math.sin(dRad);
+        const openQ = ptr.active ? Math.max(0.08, 1 - ptr.y) : 0.65 + 0.35 * Math.sin(t * 1.1);
+        const openDeg = 10 + openQ * 92;
+        const phiDeg = 90 - openDeg;
+        const hingeY = 40,
+          hingeZ = 52;
         const baseCam = makeCamera({
           cx: CX,
           cy: CY,
           yaw,
-          pitch: 15,
+          pitch: 18,
           persp: PERSP,
           localRot: (lx: number, ly: number, lz: number, isDir: boolean) => {
-            if (isDir) return [lx, ly * cD - lz * sD, ly * sD + lz * cD];
+            if (isDir) return [lx, lz, -ly];
             const dy = ly + 75;
-            return [lx, hingeY + dy * cD - lz * sD, dy * sD + lz * cD];
+            return [lx, hingeY + 4 + lz, hingeZ - dy];
           },
         });
-        const lRad = (foldDeg * Math.PI) / 180,
+        const lRad = (phiDeg * Math.PI) / 180,
           cL = Math.cos(lRad),
           sL = Math.sin(lRad);
         const lidCam = makeCamera({
           cx: CX,
           cy: CY,
           yaw,
-          pitch: 15,
+          pitch: 18,
           persp: PERSP,
           localRot: (lx: number, ly: number, lz: number, isDir: boolean) => {
             if (isDir) return [lx, ly * cL - lz * sL, ly * sL + lz * cL];
             const dy = ly - 73;
-            return [lx, hingeY + dy * cL - lz * sL, dy * sL + lz * cL];
+            return [lx, hingeY + dy * cL - lz * sL, hingeZ + dy * sL + lz * cL];
           },
         });
-        const fy = baseCam.proj(0, 75, 0)[1] + 4;
+        const fy = baseCam.proj(0, 75, 4)[1] + 2;
         const drawScene = (g: CanvasRenderingContext2D) => {
           drawExtrudedDevice(g, baseMesh, baseCam, { depth: 8, tex: null, cameraHole: false, backFill: "#20326e" });
           drawExtrudedDevice(g, lapMesh, lidCam, { depth: 7, tex: lapTex, gx: 7, gy: 5, glarePos: -yaw / 56 + 0.5 });
-          drawFloatingCard3D(g, cardLight, lidCam, { px: -96, py: -20, pz: -36, w: 104, h: 45, castShadowZ: -4 });
-          drawFloatingCard3D(g, cardDark, lidCam, { px: 96, py: 24, pz: -52, w: 104, h: 45, castShadowZ: -4 });
+          drawFloatingCard3D(g, cardLight, lidCam, { px: 108, py: -38, pz: -40, w: 102, h: 44, castShadowZ: -4 });
         };
-        drawFloorReflectionAndShadow(ctx, rcx, rc, drawScene, CX, fy, 145, 0.3);
+        drawFloorReflectionAndShadow(ctx, rcx, rc, drawScene, CX, fy, 160, 0.3);
         drawScene(ctx);
       } else if (mode === 2) {
         const lapCam = makeCamera({ cx: CX, cy: CY, yaw, pitch, persp: PERSP, ox: 4, oy: -12, oz: 24 });
