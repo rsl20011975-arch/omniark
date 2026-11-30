@@ -991,6 +991,11 @@ export const LOADERS: Record<string, Record<string, Loader>> = {
     "speed": () => import("./d29_speed.js"),
     "wave": () => import("./d29_wave.js")
   },
+  d294: {
+    base: () => import("./d294.js"),
+    "lift": () => import("./d294_lift.js"),
+    "hold": () => import("./d294_hold.js")
+  },
   d30: {
     base: () => import("./d30.js"),
     "melt": () => import("./d30_melt.js"),
